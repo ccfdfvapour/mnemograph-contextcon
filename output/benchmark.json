@@ -1,0 +1,177 @@
+{
+  "id": "27ea3caf-e599-42e9-a2e5-265ad185ef57",
+  "created_at": "2026-12-02T15:06:54.973739+00:00",
+  "fixture_as_of": "2027-01-17T12:00:00.000000+00:00",
+  "dataset": "Context continuity / 12 sessions",
+  "dataset_description": "Deterministic synthetic fixture; exact source IDs, changed facts, distractors, aliases and one-hop associations. Not an independent real-world evaluation.",
+  "k": 3,
+  "event_count": 12,
+  "session_count": 12,
+  "query_count": 9,
+  "recall_at_k": 1.0,
+  "contradiction_update_accuracy": 1.0,
+  "token_compression_ratio": 8.292134831460674,
+  "tokens_saved_fraction": 0.8794037940379403,
+  "baseline_tokens": 3690,
+  "retrieved_tokens": 445,
+  "latency_p50_ms": 0.442,
+  "latency_p95_ms": 0.759,
+  "under_50ms": true,
+  "cases": [
+    {
+      "query": "Where does Maya live now?",
+      "expected_labels": [
+        "home_new"
+      ],
+      "retrieved_labels": [
+        "distractor",
+        "home_new",
+        "language"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.759,
+      "context_tokens": 51
+    },
+    {
+      "query": "Who is Maya's current employer?",
+      "expected_labels": [
+        "employer_new"
+      ],
+      "retrieved_labels": [
+        "employer_new",
+        "drink_new",
+        "language"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.468,
+      "context_tokens": 52
+    },
+    {
+      "query": "Maya favorite beverage",
+      "expected_labels": [
+        "drink_new"
+      ],
+      "retrieved_labels": [
+        "employer_new",
+        "drink_new",
+        "language"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.442,
+      "context_tokens": 52
+    },
+    {
+      "query": "Maya favorite language",
+      "expected_labels": [
+        "language"
+      ],
+      "retrieved_labels": [
+        "employer_new",
+        "drink_new",
+        "language"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.464,
+      "context_tokens": 52
+    },
+    {
+      "query": "Project Aurora hosted Helsinki",
+      "expected_labels": [
+        "project_site"
+      ],
+      "retrieved_labels": [
+        "project",
+        "project_site",
+        "deadline"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.496,
+      "context_tokens": 53
+    },
+    {
+      "query": "Project Aurora deadline",
+      "expected_labels": [
+        "deadline"
+      ],
+      "retrieved_labels": [
+        "project",
+        "project_site",
+        "deadline"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.391,
+      "context_tokens": 53
+    },
+    {
+      "query": "sapphire sensor overheated",
+      "expected_labels": [
+        "episodic"
+      ],
+      "retrieved_labels": [
+        "episodic"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.363,
+      "context_tokens": 45
+    },
+    {
+      "query": "Leo Vienna Northstar",
+      "expected_labels": [
+        "distractor"
+      ],
+      "retrieved_labels": [
+        "distractor"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.369,
+      "context_tokens": 34
+    },
+    {
+      "query": "Maya Project Aurora",
+      "expected_labels": [
+        "project",
+        "project_site"
+      ],
+      "retrieved_labels": [
+        "project",
+        "project_site",
+        "deadline"
+      ],
+      "recall": 1.0,
+      "latency_ms": 0.408,
+      "context_tokens": 53
+    }
+  ],
+  "updates": [
+    {
+      "subject": "Maya",
+      "predicate": "lives_in",
+      "expected": "Kyoto",
+      "query": "Maya lives",
+      "actual": "Kyoto",
+      "correct": true
+    },
+    {
+      "subject": "Maya",
+      "predicate": "works_at",
+      "expected": "Cedar AI",
+      "query": "Maya works",
+      "actual": "Cedar AI",
+      "correct": true
+    },
+    {
+      "subject": "Maya",
+      "predicate": "favorite_beverage",
+      "expected": "matcha",
+      "query": "Maya favorite beverage",
+      "actual": "matcha",
+      "correct": true
+    }
+  ],
+  "methodology": {
+    "recall": "Macro average |relevant source events intersect top-K source events| / |relevant source events|.",
+    "contradiction": "Fraction with exactly one expected active graph value AND the same value at recall rank 1.",
+    "compression": "Full transcript lexical tokens per query / actual returned context lexical tokens, aggregated across all queries. Includes citation overhead; not an LLM tokenizer.",
+    "latency": "In-process recall wall time only, includes lock and SQLite, excludes HTTP and rendering. Synthetic small-corpus result, not a universal latency guarantee."
+  }
+}

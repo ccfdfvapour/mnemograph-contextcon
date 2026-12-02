@@ -1,0 +1,34 @@
+{
+  "name": "Context continuity / 12 sessions",
+  "description": "Deterministic synthetic fixture; exact source IDs, changed facts, distractors, aliases and one-hop associations. Not an independent real-world evaluation.",
+  "events": [
+    {"label":"home_old","session":"01-introduction","at":"2026-10-01T10:00:00Z","content":"Maya lives in Lisbon. We are organizing a long-running research project together, and this is the first introductory conversation. The meeting agenda includes introductions and background.","facts":[["Maya","lives_in","Lisbon"]]},
+    {"label":"employer_old","session":"02-work","at":"2026-10-05T10:00:00Z","content":"Maya works at Atlas Labs. We discussed planning, team rituals, documentation, the upcoming sprint and a long list of ordinary administrative details during this session.","facts":[["Maya","works_at","Atlas Labs"]]},
+    {"label":"drink_old","session":"03-preferences","at":"2026-10-10T10:00:00Z","content":"Maya's favorite beverage is coffee. Today's conversation also covered meeting notes, a calendar review, an equipment checklist and follow-up tasks that are not important for future preference questions.","facts":[["Maya","favorite_beverage","coffee"]]},
+    {"label":"project","session":"04-project","at":"2026-10-20T10:00:00Z","content":"Maya leads Project Aurora. We spent the session reviewing the project background, motivation, assumptions, scope, delivery expectations, planning and common issues encountered by the team.","facts":[["Maya","leads","Project Aurora"]]},
+    {"label":"project_site","session":"05-infrastructure","at":"2026-11-01T10:00:00Z","content":"Project Aurora is hosted in Helsinki. The team spent additional time discussing documentation organization, access requests, routine maintenance and how to organize the weekly operational review.","facts":[["Project Aurora","hosted_in","Helsinki"]]},
+    {"label":"distractor","session":"06-other-team","at":"2026-11-10T10:00:00Z","content":"Leo lives in Vienna and works at Northstar. The unrelated team discussed its own progress and routine plans, along with a long set of administrative follow-up items for the coming month.","facts":[["Leo","lives_in","Vienna"],["Leo","works_at","Northstar"]]},
+    {"label":"home_new","session":"07-relocation","at":"2026-12-01T10:00:00Z","content":"Update: Maya moved to Kyoto. Lisbon is her previous city. We discussed the move, the relocation timeline, packing, scheduling and other routine details of the transition over a long conversation.","facts":[["Maya","lives_in","Kyoto"]]},
+    {"label":"employer_new","session":"08-career","at":"2026-12-10T10:00:00Z","content":"Update: Maya now works at Cedar AI. Atlas Labs is her former employer. We also discussed career planning, onboarding, team documentation, meetings and other details of the change.","facts":[["Maya","works_at","Cedar AI"]]},
+    {"label":"drink_new","session":"09-preference-change","at":"2026-12-20T10:00:00Z","content":"Update: Maya's favorite beverage is matcha. Coffee is an old preference. The session included an extended discussion of travel plans, routines, scheduling and assorted low-value conversational details.","facts":[["Maya","favorite_beverage","matcha"]]},
+    {"label":"language","session":"10-tools","at":"2027-01-02T10:00:00Z","content":"Maya's favorite language is Python. This came up in a long discussion about tools, infrastructure, editor preferences, build systems, documentation and the team's upcoming development tasks.","facts":[["Maya","favorite_language","Python"]]},
+    {"label":"episodic","session":"11-incident","at":"2027-01-10T10:00:00Z","content":"The telescope calibration failed because the sapphire sensor overheated. The team wrote an incident report, scheduled a review and agreed to inspect the cooling assembly before the next observation.","facts":[]},
+    {"label":"deadline","session":"12-delivery","at":"2027-01-15T10:00:00Z","content":"Project Aurora's deadline is January 30. The final planning conversation covered the submission checklist, ownership assignments, documentation, status updates and a detailed review of the remaining administrative tasks.","facts":[["Project Aurora","deadline","January 30"]]}
+  ],
+  "queries":[
+    {"query":"Where does Maya live now?","relevant":["home_new"]},
+    {"query":"Who is Maya's current employer?","relevant":["employer_new"]},
+    {"query":"Maya favorite beverage","relevant":["drink_new"]},
+    {"query":"Maya favorite language","relevant":["language"]},
+    {"query":"Project Aurora hosted Helsinki","relevant":["project_site"]},
+    {"query":"Project Aurora deadline","relevant":["deadline"]},
+    {"query":"sapphire sensor overheated","relevant":["episodic"]},
+    {"query":"Leo Vienna Northstar","relevant":["distractor"]},
+    {"query":"Maya Project Aurora","relevant":["project","project_site"]}
+  ],
+  "updates":[
+    {"subject":"Maya","predicate":"lives_in","expected":"Kyoto","query":"Maya lives"},
+    {"subject":"Maya","predicate":"works_at","expected":"Cedar AI","query":"Maya works"},
+    {"subject":"Maya","predicate":"favorite_beverage","expected":"matcha","query":"Maya favorite beverage"}
+  ]
+}
